@@ -39,7 +39,8 @@ nobody can let a town go bankrupt to wipe its debt and buy it straight back.
 
 **Can players farm dormant towns?**
 No. Minions drop nothing and give no XP, and the champion only drops its loot when it's slain during an attempt. Waves
-only exist during a paid attempt.
+only exist during a paid attempt. If your champion is a MythicMobs or EliteMobs boss that summons mobs of its own, turn on
+`minions.adopt-summons`, or those summons keep their own drops.
 
 **A legacy nation's towns suddenly have monsters.**
 Its treasury ran dry: it couldn't pay its upkeep at the last new day. Deposit into the nation bank, and the protections

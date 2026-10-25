@@ -12,7 +12,7 @@ Everything is in `plugins/ContestedRuins/config.yml`, explained by a comment on 
 | `infestation` | Corruption strength from town size, mob griefing and sunburn in dormant towns, and the server-wide mob limit |
 | `guardians` | Champion or waves |
 | `champion` | The champion's mob, health, damage, armour, size, gear, leash, respawn time and boss bar |
-| `minions` | When and how many minions the champion calls, their limit and their mob table |
+| `minions` | When and how many minions the champion calls, their limit and their mob table, and `adopt-summons` (turn on for a champion that summons its own mobs) |
 | `waves` | How many wave mobs, in how many waves, how far from players, and the wave boss bar |
 | `loot` | Which guardians drop loot and XP |
 | `reclaim` | Time limit, away grace, cooldowns, refunds, who can hurt guardians, the self-reclaim cooldown, and the fees and rewards for ordinary and legacy reclaims |
