@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Server | Paper or a fork such as Purpur. Tested on 26.2 and 26.3 *[confirm server software and build numbers; a 1.21.11 test is planned]*. Java 21 or newer. |
+| Server | Paper or a fork such as Purpur. Tested on Purpur 26.3 (build 2647), Purpur 26.2 (build 2618) and Paper 1.21.11 (build 132). Java 21 or newer. |
 | Required | Towny 0.102.0.10 or newer (also checked against 0.103.2.13) |
 | Economy | Needed for towns to fall on their own: they fall when Towny charges upkeep they can't pay, which needs Towny's economy (Vault and an economy plugin). Without one, reclaims are free and towns only fall when an admin uses `/cr town <town> makedormant`. |
 | Optional | SiegeWar, EliteMobs, MythicMobs. See [Works With](Works-With). |
