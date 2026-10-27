@@ -36,9 +36,12 @@ Contested Ruins checks `config.yml` every time it loads it, and never writes ove
 
 ## Messages
 
-Messages live in `lang/`, and use Towny's translation system. To change one, copy its line into
-`lang/override/global.yml` and edit it there, so updates don't overwrite your wording. A message in `global.yml`
-replaces that message in every language.
+Messages live in `lang/`, and use Towny's translation system. The original lines are in
+`lang/reference/en-US.yml`. To change one, copy its line into `lang/override/global.yml` and edit it there, so updates
+don't overwrite your wording. A message in `global.yml` replaces that message in every language.
+
+**Message changes need a restart.** `/cr reload` only re-reads `config.yml`; the language files are loaded when the
+server starts.
 
 ## Data files
 

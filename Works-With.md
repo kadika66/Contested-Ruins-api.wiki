@@ -49,7 +49,7 @@ they land outside the town's claims.
 Check that your MythicMobs version supports your server version: the free MythicMobs 5.13.0 lists Paper 1.21.4 to
 26.2, and newer server versions may need its premium builds.
 
-EliteMobs and MythicMobs guardians spawn even in towns where Towny has mob spawning off.
+Every guardian, vanilla, EliteMobs or MythicMobs, spawns even in towns where Towny has mob spawning off.
 
 ## SiegeWar
 

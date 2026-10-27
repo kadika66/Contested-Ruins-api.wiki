@@ -36,19 +36,43 @@ reclaiming towns.
 | `reclaim.guardian-damage` | `CHALLENGER_SIDE` | Whether outsiders may join someone else's fight (`ANYONE`) |
 | `reclaim.self-reclaim.cooldown-hours` | 72 | How long a town's own former residents and nation must wait to reclaim it |
 | `loot.minions` | false | Off on purpose: turning it on makes every dormant town a free mob farm |
-| `alignments.list` | order, chaos, nature, arcane | Replace with your own factions, religions or houses, or leave empty to turn alignments off |
+| `alignments.list` | order, chaos, nature, arcane | **On by default with placeholder names**, so every `/town` screen shows "Alignment: None". Replace them with your own factions, religions or houses, or leave the list empty to turn alignments off |
+| `legacy-registry.auto-add.enabled` | false | Turn on to let your oldest, biggest nations become legacy nations on their own. A legacy nation can't go bankrupt or be deleted, and falls with its capital. See [Legacy Nations](Legacy-Nations-and-Alignments) |
+| `minions.adopt-summons` | false | Turn on if your champion is a MythicMobs or EliteMobs boss that summons mobs of its own. See [Works With](Works-With#bosses-that-summon-their-own-minions) |
 | `reclaim.legacy.min-town-residents` | 6 | How big a town must be to refound a legacy nation |
 
 Also check:
 
-- **Towny upkeep is on.** Towns only fall when they can't pay upkeep.
 - **Who can start a reclaim.** Nation leaders always can. To let other ranks start one, give
-  `contestedruins.nation.reclaim.start` to a nation rank. See [Commands and Permissions](Commands-and-Permissions).
+  `contestedruins.nation.reclaim.start` to a nation rank in Towny's `townyperms.yml`. **Don't give it to a default
+  group in LuckPerms or another permissions plugin:** then any member of any nation, including a brand-new recruit,
+  could spend their nation's bank on a reclaim fee. See [Commands and Permissions](Commands-and-Permissions).
 - **The wording.** Messages talk about "the corruption" and "champions". To match your server's theme, change them in
   `lang/override/global.yml`. See [Configuration](Configuration#messages).
+
+## When towns fall
+
+Contested Ruins doesn't make towns fall: Towny does, when a town can't pay its upkeep. So check Towny's `config.yml`:
+
+- **Upkeep is on:** `economy.daily_taxes.enabled: true`, with a town upkeep price above 0
+  (`economy.daily_taxes.price_town_upkeep`, or the plot-based upkeep settings). It needs an economy plugin with Vault.
+- **It happens at Towny's new day**, not straight away (`plugin.day_timer.new_day_time`). To test without waiting, run
+  Towny's `/ta newday`, or make a town dormant with `/cr town <town> makedormant`.
+- **If Towny's bankruptcy is on** (`economy.bankruptcy.enabled: true`), a town that can't pay goes into debt first and
+  only falls when it reaches its debt cap (`economy.bankruptcy.debt_cap`). That can take days, so the plugin can look
+  like it isn't working. Turn bankruptcy off, or lower the cap, if you want towns to fall sooner.
+
+**Only an unpaid upkeep makes a town dormant.** A mayor's `/town delete`, or Towny deleting a town whose last resident
+was purged for inactivity, deletes it as normal. The exception is a legacy nation's capital, which can't delete itself
+and goes dormant when it loses its last resident.
+
+**A dormant town stays until it's reclaimed.** It never expires. To remove one for good, an admin can delete it with
+Towny's `/ta town <town> delete`.
 
 ## Updating
 
 Replace the jar and restart. Your `config.yml` is never overwritten: settings that are new in an update run on their
-defaults until you add them. The console lists any setting in your file it doesn't recognise, and any value of the
+defaults until you add them. Each update's notes list its new settings. To see them with their comments, open the new
+jar with any zip tool and read the `config.yml` inside, or rename your own file, start the server once to get a fresh
+one, and copy your values back. The console lists any setting in your file it doesn't recognise, and any value of the
 wrong kind.

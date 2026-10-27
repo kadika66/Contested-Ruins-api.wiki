@@ -23,15 +23,24 @@ instead. This also works with Towny's own ruins turned on: the town goes dormant
 - Its **corruption strength** is set from its size: claimed plots × `infestation.strength-per-plot`, clamped between
   `min-strength` and `max-strength`. Bigger towns are harder to win back.
 - Mobs can't grief its blocks while it's dormant.
+- Its Towny settings are left as they were: plot permissions, PvP, fire and explosions. So whether outsiders can build,
+  break or open chests in a dormant town, and whether players can fight there, depends on what the town had set when
+  it fell.
+- Former residents' belongings stay where they were. Their personal plots (except embassy plots) go back to the town, as
+  Towny does whenever someone leaves a town.
 
-Admins can also make a town dormant with `/cr town <town> makedormant`.
+Only an unpaid upkeep makes a town dormant: a `/town delete` or a town emptied by Towny's inactivity purge is deleted
+as normal, except a legacy nation's capital. A dormant town stays until it's reclaimed; admins can remove one with
+Towny's `/ta town <town> delete`. Admins can also make a town dormant with `/cr town <town> makedormant`.
 
 ## The guardians
 
 `guardians.mode` picks what a challenger has to beat.
 
 - **Champion** (default): one corrupted champion stands at the town spawn (or the middle of the home block) and
-  appears when players walk in. Its health grows with the corruption strength, and a boss bar shows it to everyone in
+  appears when players walk in. Its health grows with the corruption strength (with the defaults, a 10-plot town has
+  strength 15 and a champion with 210 health, armour 10 and a netherite sword; a legacy capital's has 1.5 times the
+  health), and a boss bar shows it to everyone in
   the town. When hit, it calls minions, with bigger waves as its health drops. It's pulled back if it's lured away or
   trapped. Killed with no attempt running, it re-forms after `champion.respawn-seconds` and drops nothing.
 - **Waves:** nothing guards the town until an attempt starts. Then the corruption rises in waves across the town's
@@ -52,8 +61,10 @@ any cooldown before you start, and `/reclaim status` shows how the fight is goin
 - **Legacy reclaim:** at the fallen capital of a legacy nation. See
   [Legacy Nations and Alignments](Legacy-Nations-and-Alignments).
 
-An attempt **fails** if the challenger dies, stays out of the town longer than `reclaim.away-grace-seconds`, runs out
-of time, or uses `/reclaim abandon`. A failed attempt puts the town on cooldown, and the guardians heal. The fee isn't
+**The challenger** is the one player who ran `/reclaim start`. Others on their side can fight too, but only the
+challenger has to stay alive and inside the town; logging out counts as leaving. An attempt **fails** if the challenger
+dies, stays out of the town longer than `reclaim.away-grace-seconds` (90 seconds by default), runs out of time, or uses
+`/reclaim abandon`. If PvP is on in the dormant town, a rival can make the attempt fail by killing the challenger. A failed attempt puts the town on cooldown, and the guardians heal. The fee isn't
 refunded unless `reclaim.refund-on-failure` is on. It's always refunded if the server stops mid-attempt.
 
 ## Winning
@@ -62,5 +73,10 @@ refunded unless `reclaim.refund-on-failure` is on. It's always refunded if the s
 - **Victory reward:** `victory-bank-percent` of the fee goes into the bank of the town (ordinary) or the refounded
   nation (legacy). For a legacy nation this also covers its first upkeep, since a refounded nation starts with an empty
   bank.
+- The reclaimed town is its own town in the nation. It isn't merged into one of the nation's existing towns.
 - The town is still run by its NPC steward. The nation leader picks a **governor** with
-  `/reclaim governor <town> <player>`, and the player accepts with `/confirm`. Upkeep starts again from then.
+  `/reclaim governor <town> <player>`, and the player accepts with `/confirm`. The governor must be online and belong
+  to no town. Upkeep starts again from then.
+- **Until a governor is appointed, the town pays no upkeep**, with no time limit. A nation could hold reclaimed towns
+  this way indefinitely. If that doesn't suit your server, make it a house rule, or have staff set a mayor with
+  `/ta town <town> set mayor <player>`.

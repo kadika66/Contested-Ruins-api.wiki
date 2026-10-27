@@ -33,6 +33,8 @@ into play instead of sitting dead.
 - [Works With](Works-With): EliteMobs, MythicMobs, SiegeWar
 - [Developer API](Developer-API): for plugin developers
 - [FAQ](FAQ)
+- [For Players](For-Players): what players need to know, ready to link from your server's guide
+- [Staff Guide](Staff-Guide): what your staff need to know, and the commands to handle with care
 
 **Get Contested Ruins:** *[BuiltByBit link]*
 

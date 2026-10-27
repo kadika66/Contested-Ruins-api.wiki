@@ -9,3 +9,5 @@
 - [Works With](Works-With)
 - [Developer API](Developer-API)
 - [FAQ](FAQ)
+- [For Players](For-Players)
+- [Staff Guide](Staff-Guide)
